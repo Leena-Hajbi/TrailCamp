@@ -1,6 +1,6 @@
 
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-
+import Onboarding from "./pages/Onboarding";
 import { AuthProvider } from "./context/AuthContext";
 import ProtectedRoute from "./components/ProtectedRoute";
 
@@ -25,8 +25,8 @@ function App() {
           {/* Protected routes */}
           <Route element={<ProtectedRoute />}>
             <Route path="/home" element={<Home />} />
-          </Route>
-
+  <Route path="/onboarding" element={<Onboarding />} />
+</Route>
           {/* Unknown routes */}
           <Route path="*" element={<Navigate to="/login" replace />} />
         </Routes>

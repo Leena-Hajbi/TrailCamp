@@ -200,3 +200,372 @@
     font-size: 28px;
   }
 }
+
+/* =========================================
+   TRAILCAMP ONBOARDING
+========================================= */
+
+.onboarding-page {
+  min-height: 100vh;
+  background: #F8F7F2;
+  color: #252C27;
+}
+
+/* Header */
+
+.onboarding-header {
+  height: 112px;
+  padding: 0 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.onboarding-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: #244D3A;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.onboarding-logo {
+  width: 48px;
+  height: 48px;
+  background: #244D3A;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.onboarding-logo svg {
+  width: 31px;
+  height: 31px;
+}
+
+.onboarding-step-label {
+  color: #68736B;
+  font-size: 15px;
+}
+
+/* Progress bar */
+
+.onboarding-progress-track {
+  height: 5px;
+  width: 100%;
+  background: #E4E5DD;
+}
+
+.onboarding-progress-fill {
+  height: 100%;
+  width: 50%;
+  background: #E69A54;
+  transition: width 0.3s ease;
+}
+
+.onboarding-progress-fill.complete {
+  width: 100%;
+}
+
+/* Main content */
+
+.onboarding-content {
+  width: min(100% - 40px, 1000px);
+  margin: 105px auto 60px;
+  text-align: center;
+}
+
+.onboarding-eyebrow {
+  display: block;
+  color: #D8914D;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-bottom: 27px;
+}
+
+.onboarding-content h1 {
+  color: #244D3A;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(36px, 5vw, 62px);
+  font-weight: 500;
+  letter-spacing: -2px;
+  line-height: 1.15;
+  margin-bottom: 25px;
+}
+
+.onboarding-description {
+  color: #747C73;
+  font-size: 19px;
+  line-height: 1.6;
+  margin-bottom: 45px;
+}
+
+/* Activity cards */
+
+.onboarding-activities {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  text-align: left;
+}
+
+.onboarding-activity {
+  min-height: 128px;
+  padding: 22px 26px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border: 1px solid #E3E5DE;
+  border-radius: 21px;
+  background: #FFFFFF;
+  color: #252C27;
+  text-align: left;
+  transition: all 0.2s ease;
+}
+
+.onboarding-activity:hover {
+  border-color: #A8BFA3;
+  transform: translateY(-2px);
+}
+
+.onboarding-activity.selected {
+  background: #F2F6EE;
+  border: 2px solid #244D3A;
+  padding: 21px 25px;
+}
+
+.onboarding-activity-icon {
+  width: 68px;
+  height: 68px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #EAF0E8;
+  color: #244D3A;
+  border-radius: 17px;
+}
+
+.onboarding-activity-name {
+  flex: 1;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.onboarding-check {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border: 1px solid #E1E4DE;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 18px;
+  font-weight: 700;
+  background: white;
+}
+
+.onboarding-activity.selected .onboarding-check {
+  background: #244D3A;
+  border-color: #244D3A;
+}
+
+/* Continue button */
+
+.onboarding-continue {
+  min-width: 170px;
+  min-height: 64px;
+  margin: 36px auto 0;
+  padding: 0 27px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  background: #244D3A;
+  color: white;
+  border: none;
+  border-radius: 17px;
+  font-size: 17px;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.onboarding-continue:hover {
+  background: #193B2B;
+  transform: translateY(-2px);
+}
+
+.onboarding-continue:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Error messages */
+
+.onboarding-error {
+  max-width: 600px;
+  margin: 20px auto 0;
+  text-align: left;
+}
+
+/* Step 2 profile form */
+
+.onboarding-profile-form {
+  max-width: 650px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  gap: 12px;
+}
+
+.onboarding-profile-form label {
+  color: #244D3A;
+  font-size: 15px;
+  font-weight: 700;
+  margin-top: 10px;
+}
+
+.onboarding-profile-form input,
+.onboarding-profile-form select,
+.onboarding-profile-form textarea {
+  width: 100%;
+  padding: 16px;
+  border: 1px solid #D9DED5;
+  border-radius: 12px;
+  background: white;
+  color: #252C27;
+  font: inherit;
+  outline: none;
+  resize: vertical;
+}
+
+.onboarding-profile-form input:focus,
+.onboarding-profile-form select:focus,
+.onboarding-profile-form textarea:focus {
+  border-color: #244D3A;
+  box-shadow: 0 0 0 3px rgba(36, 77, 58, 0.1);
+}
+
+.onboarding-profile-form input::placeholder,
+.onboarding-profile-form textarea::placeholder {
+  color: #A0A9A1;
+}
+
+.onboarding-bio-counter {
+  color: #899188;
+  font-size: 12px;
+  text-align: right;
+  margin-top: -5px;
+}
+
+.onboarding-step-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.onboarding-back {
+  min-height: 60px;
+  padding: 0 25px;
+  margin-top: 36px;
+  border: 1px solid #D9DED5;
+  border-radius: 15px;
+  background: white;
+  color: #244D3A;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.onboarding-back:hover {
+  background: #F0F3ED;
+}
+
+.onboarding-footer {
+  margin-top: 55px;
+  color: #92998F;
+  font-size: 13px;
+}
+
+/* Responsive */
+
+@media (max-width: 650px) {
+  .onboarding-header {
+    height: 85px;
+    padding: 0 22px;
+  }
+
+  .onboarding-brand {
+    font-size: 21px;
+  }
+
+  .onboarding-logo {
+    width: 42px;
+    height: 42px;
+  }
+
+  .onboarding-content {
+    margin-top: 65px;
+  }
+
+  .onboarding-content h1 {
+    font-size: 38px;
+    letter-spacing: -1px;
+  }
+
+  .onboarding-description {
+    font-size: 15px;
+    margin-bottom: 30px;
+  }
+
+  .onboarding-activities {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .onboarding-activity {
+    min-height: 95px;
+    padding: 15px;
+    gap: 14px;
+  }
+
+  .onboarding-activity.selected {
+    padding: 14px;
+  }
+
+  .onboarding-activity-icon {
+    width: 54px;
+    height: 54px;
+  }
+
+  .onboarding-activity-name {
+    font-size: 15px;
+  }
+
+  .onboarding-continue {
+    min-height: 55px;
+    margin-top: 25px;
+  }
+}
+
+@media (max-width: 380px) {
+  .onboarding-step-label {
+    font-size: 12px;
+  }
+
+  .onboarding-brand {
+    font-size: 18px;
+  }
+
+  .onboarding-content h1 {
+    font-size: 32px;
+  }
+}

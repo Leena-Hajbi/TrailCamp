@@ -123,11 +123,12 @@ const login = async (req, res) => {
     const cleanEmail = email.trim().toLowerCase();
 
     const result = await pool.query(
-      `SELECT user_id, full_name, email, password_hash
-       FROM users
-       WHERE LOWER(email) = $1`,
-      [cleanEmail]
-    );
+  `SELECT user_id, full_name, email, password_hash,
+          onboarding_completed
+   FROM users
+   WHERE LOWER(email) = $1`,
+  [cleanEmail]
+);
 
     const user = result.rows[0];
 
@@ -166,11 +167,12 @@ const login = async (req, res) => {
       success: true,
       message: "Login successful!",
       token,
-      user: {
-        user_id: user.user_id,
-        full_name: user.full_name,
-        email: user.email
-      }
+   user: {
+  user_id: user.user_id,
+  full_name: user.full_name,
+  email: user.email,
+  onboarding_completed: user.onboarding_completed
+}
     });
 
   } catch (error) {

@@ -7,12 +7,14 @@ const pool = require("./config/db");
 const authenticateToken = require("./middleware/authMiddleware");
 const app = express();
 const authRoutes = require("./routes/authroutes");
+const onboardingRoutes = require("./routes/onboardingRoutes");
 app.use(cors({
   origin: "http://localhost:5173"
 }));
 
 app.use(express.json());
 app.use("/api/auth", authRoutes);
+app.use("/api/onboarding", onboardingRoutes);
 app.get("/", (req, res) => {
   res.send("Welcome to TrailCamp API!");
 });
