@@ -11,7 +11,8 @@ const onboardingRoutes = require("./routes/onboardingRoutes");
 app.use(cors({
   origin: "http://localhost:5173"
 }));
-
+const recommendationsRoutes = require("./routes/recommendationsRoutes");
+app.use("/api/recommendations", recommendationsRoutes);
 app.use(express.json());
 app.use("/api/auth", authRoutes);
 app.use("/api/onboarding", onboardingRoutes);
