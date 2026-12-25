@@ -2911,3 +2911,147 @@ align-items: stretch;
   border-radius: 10px;
   transition: width 0.4s ease;
 }
+
+.google-map-wrapper {
+  position: relative;
+  width: 100%;
+  height: 600px;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.google-map {
+  width: 100%;
+  height: 100%;
+}
+
+.google-trail-card {
+  position: absolute;
+  z-index: 10;
+  bottom: 24px;
+  left: 24px;
+  width: min(460px, calc(100% - 48px));
+  background: #ffffff;
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+  animation: cardAppear 0.25s ease;
+}
+
+.google-card-image {
+  width: 40%;
+  min-height: 220px;
+  object-fit: cover;
+}
+
+.google-card-content {
+  flex: 1;
+  padding: 22px 18px;
+}
+
+.google-card-content h2 {
+  color: #244D3A;
+  font-size: 20px;
+  margin: 14px 0 8px;
+}
+
+.google-card-location {
+  color: #E69A54;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.google-card-description {
+  color: #626B64;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 12px;
+}
+
+.google-card-difficulty {
+  display: inline-block;
+  background: #FCE8D7;
+  color: #A65F2B;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.google-card-close {
+  position: absolute;
+  right: 10px;
+  top: 8px;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #244D3A;
+  font-size: 23px;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.google-card-close:hover {
+  background: #F8F7F2;
+}
+
+@keyframes cardAppear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 650px) {
+  .google-trail-card {
+    left: 10px;
+    bottom: 10px;
+    width: calc(100% - 20px);
+    flex-direction: column;
+    max-height: 55%;
+    overflow-y: auto;
+  }
+
+  .google-card-image {
+    width: 100%;
+    height: 130px;
+    min-height: 130px;
+  }
+
+  .google-card-content {
+    padding: 16px;
+  }
+}
+.search-error-message {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 12px 16px;
+  background-color: #fff1ed;
+  border: 1px solid #e9a18e;
+  border-radius: 10px;
+  color: #a6422b;
+  font-size: 14px;
+  font-weight: 500;
+  animation: errorFadeIn 0.25s ease-in-out;
+}
+
+@keyframes errorFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

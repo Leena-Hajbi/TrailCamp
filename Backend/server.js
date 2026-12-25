@@ -2,10 +2,12 @@
 const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
+const trailsRoutes = require("./routes/trailsRoutes");
 
 const pool = require("./config/db");
 const authenticateToken = require("./middleware/authMiddleware");
 const app = express();
+
 const authRoutes = require("./routes/authroutes");
 const onboardingRoutes = require("./routes/onboardingRoutes");
 app.use(cors({
@@ -19,7 +21,7 @@ app.use("/api/onboarding", onboardingRoutes);
 app.get("/", (req, res) => {
   res.send("Welcome to TrailCamp API!");
 });
-
+app.use("/api/trails", trailsRoutes);
 app.get("/api", (req, res) => {
   res.json({
     success: true,

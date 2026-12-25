@@ -1,0 +1,185 @@
+
+.google-map-wrapper {
+  height: calc(100vh - 150px);
+  min-height: 500px;
+  position: relative;
+}
+
+.google-map {
+  width: 100%;
+  height: 100%;
+}
+
+.google-trail-card {
+  position: absolute;
+  z-index: 10;
+  bottom: 24px;
+  left: 24px;
+  width: min(620px, calc(100% - 48px));
+  max-height: min(340px, calc(100% - 48px));
+  min-height: 230px;
+  background: #ffffff;
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+  animation: cardAppear 0.25s ease;
+}
+
+.google-card-image {
+  width: 36%;
+  min-height: 230px;
+  object-fit: cover;
+}
+
+.google-card-content {
+  flex: 1;
+  min-width: 0;
+  padding: 22px 18px;
+  overflow-y: auto;
+}
+
+.google-card-content h2 {
+  color: #244D3A;
+  font-size: 20px;
+  margin: 14px 0 8px;
+}
+
+.google-card-location {
+  color: #E69A54;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.google-card-description {
+  color: #626B64;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 12px;
+}
+
+.google-card-difficulty {
+  display: inline-block;
+  background: #FCE8D7;
+  color: #A65F2B;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Trail metrics */
+.google-card-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.google-card-metric {
+  background: #F8F7F2;
+  border-radius: 10px;
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.google-card-metric span {
+  color: #626B64;
+  font-size: 11px;
+}
+
+.google-card-metric strong {
+  color: #244D3A;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.google-card-close {
+  position: absolute;
+  right: 10px;
+  top: 8px;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #244D3A;
+  font-size: 23px;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.google-card-close:hover {
+  background: #F8F7F2;
+}
+
+@keyframes cardAppear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 650px) {
+  .google-trail-card {
+    left: 10px;
+    bottom: 10px;
+    width: calc(100% - 20px);
+    max-height: 65%;
+    min-height: 0;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  .google-card-image {
+    width: 100%;
+    height: 130px;
+    min-height: 130px;
+  }
+
+  .google-card-content {
+    padding: 16px;
+    overflow: visible;
+  }
+
+  .google-card-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.view-details-btn {
+  width: 100%;
+  min-width: 170px;
+  min-height: 48px;
+  padding: 10px 18px;
+
+  background-color: #244D3A;
+  color: white;
+  border: none;
+  border-radius: 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  font-size: 18px;
+  font-weight: 700;
+
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+.view-details-btn span {
+  flex-shrink: 0;
+  white-space: nowrap;
+}

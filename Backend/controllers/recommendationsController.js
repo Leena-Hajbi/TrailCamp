@@ -1,4 +1,3 @@
-
 const pool = require("../config/db");
 
 // Get personalized trail recommendations
@@ -39,7 +38,8 @@ const getRecommendedTrails = async (req, res) => {
     let selectedActivities;
 
     if (req.query.activities !== undefined) {
-      selectedActivities = req.query.activities
+      // String() also handles ?activities=a&activities=b
+      selectedActivities = String(req.query.activities)
         .split(",")
         .map(activity => activity.trim())
         .filter(Boolean);
@@ -71,7 +71,7 @@ const getRecommendedTrails = async (req, res) => {
       );
     }
 
-    // 4. Get trails and calculate recommendation scores
+    // 4. Get trails and calculate fitness scores
     const trailsResult = await pool.query(
       `SELECT
           t.trail_id,
@@ -88,56 +88,70 @@ const getRecommendedTrails = async (req, res) => {
           END)::int AS matching_activities,
 
           CASE
-            WHEN LOWER(TRIM(t.difficulty)) =
-                 LOWER(TRIM($2))
-            THEN 30
             WHEN LOWER(TRIM($2)) = 'beginner'
-                 AND LOWER(TRIM(t.difficulty)) = 'intermediate'
-            THEN 15
+                 AND LOWER(TRIM(t.difficulty)) = 'beginner'
+            THEN 30
+            WHEN LOWER(TRIM($2)) = 'intermediate'
+                 AND LOWER(TRIM(t.difficulty)) = 'moderate'
+            THEN 30
+            WHEN LOWER(TRIM($2)) = 'advanced'
+                 AND LOWER(TRIM(t.difficulty)) = 'difficult'
+            THEN 30
             WHEN LOWER(TRIM($2)) = 'intermediate'
                  AND LOWER(TRIM(t.difficulty)) = 'beginner'
+            THEN 20
+            WHEN LOWER(TRIM($2)) = 'advanced'
+                 AND LOWER(TRIM(t.difficulty)) = 'moderate'
             THEN 20
             ELSE 0
           END AS fitness_score
 
        FROM trails t
        JOIN trail_activities ta
-          ON t.trail_id = ta.trail_id
+         ON t.trail_id = ta.trail_id
        JOIN activities a
-          ON a.activity_id = ta.activity_id
+         ON a.activity_id = ta.activity_id
+
+       -- Beginners (or unknown level) never get difficult trails
+       WHERE NOT (
+         COALESCE(LOWER(TRIM($2)), 'beginner') = 'beginner'
+         AND LOWER(TRIM(t.difficulty)) = 'difficult'
+       )
 
        GROUP BY t.trail_id
 
-       HAVING COUNT(DISTINCT CASE
-          WHEN a.activity_name = ANY($1::varchar[])
-          THEN a.activity_name
-       END) > 0
+       -- No selected activities: return trails ranked by fitness only
+       HAVING cardinality($1::varchar[]) = 0
+          OR COUNT(DISTINCT CASE
+               WHEN a.activity_name = ANY($1::varchar[])
+               THEN a.activity_name
+             END) > 0
 
-       ORDER BY
-          matching_activities DESC,
-          fitness_score DESC,
-          t.trail_id`,
+       ORDER BY t.trail_id`,
       [selectedActivities, fitness_level]
     );
 
     // 5. Build response with recommendation scores
-    const trails = trailsResult.rows.map(trail => {
-      const activityScore =
-        selectedActivities.length > 0
-          ? (trail.matching_activities / selectedActivities.length) * 70
-          : 0;
+    const trails = trailsResult.rows
+      .map(trail => {
+        const activityScore =
+          selectedActivities.length > 0
+            ? (trail.matching_activities / selectedActivities.length) * 70
+            : 0;
 
-      const totalScore = Math.round(
-        activityScore + Number(trail.fitness_score)
+        return {
+          ...trail,
+          recommendation_score: Math.round(
+            activityScore + Number(trail.fitness_score)
+          )
+        };
+      })
+      .sort(
+        (a, b) =>
+          b.recommendation_score - a.recommendation_score ||
+          b.matching_activities - a.matching_activities ||
+          a.trail_id - b.trail_id
       );
-
-      return {
-        ...trail,
-        recommendation_score: totalScore
-      };
-    }).sort(
-      (a, b) => b.recommendation_score - a.recommendation_score
-    );
 
     return res.status(200).json({
       success: true,

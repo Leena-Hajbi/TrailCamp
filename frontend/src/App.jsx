@@ -8,9 +8,9 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import ForgotPassword from "./pages/ForgotPassword";
 import Home from "./pages/Home";
-import Dashboard from "./pages/Dashboard";
-import "./App.css";
 
+import "./App.css";
+import Explore from "./pages/Explore";
 function App() {
   return (
     <BrowserRouter>
@@ -18,8 +18,8 @@ function App() {
         
 <Routes>
   {/* Shared homepage - before and after login */}
-
-<Route path="/" element={<Landing />} />
+<Route path="/explore" element={<Explore />} />
+<Route path="/landing" element={<Landing />} />
 <Route path="/home" element={<Landing />} />
   {/* Authentication pages */}
   <Route path="/login" element={<Login />} />
@@ -28,6 +28,7 @@ function App() {
 
   {/* Protected routes */}
   <Route element={<ProtectedRoute />}>
+  <Route path="/home" element={<home />} />
     <Route path="/onboarding" element={<Onboarding />} />
   </Route>
 
