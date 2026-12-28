@@ -1,4 +1,4 @@
-
+import Navbar from "../components/Navbar";
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 
@@ -383,6 +383,8 @@ function Explore() {
 
   if (error) {
     return (
+          
+        
       <div className="explore-status">
         {error}
       </div>
@@ -390,6 +392,8 @@ function Explore() {
   }
 
   return (
+   <div className="explore-page">
+         <Navbar />
     <main className="explore-layout">
       <aside className="explore-sidebar">
 
@@ -575,7 +579,7 @@ function Explore() {
         />
       </section>
     </main>
+    </div>
   );
 }
-
 export default Explore;

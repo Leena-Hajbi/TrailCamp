@@ -3,7 +3,7 @@ const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
 const trailsRoutes = require("./routes/trailsRoutes");
-
+const path = require("path");
 const pool = require("./config/db");
 const authenticateToken = require("./middleware/authMiddleware");
 const app = express();
@@ -13,11 +13,17 @@ const onboardingRoutes = require("./routes/onboardingRoutes");
 app.use(cors({
   origin: "http://localhost:5173"
 }));
+const equipmentRoutes = require("./routes/equipmentRoutes");
+
 const recommendationsRoutes = require("./routes/recommendationsRoutes");
 app.use("/api/recommendations", recommendationsRoutes);
 app.use(express.json());
 app.use("/api/auth", authRoutes);
 app.use("/api/onboarding", onboardingRoutes);
+app.use(
+  "/uploads",
+  express.static(path.join(__dirname, "uploads"))
+);
 app.get("/", (req, res) => {
   res.send("Welcome to TrailCamp API!");
 });
@@ -28,7 +34,7 @@ app.get("/api", (req, res) => {
     message: "TrailCamp backend is running!"
   });
 });
-
+app.use("/api/equipment", equipmentRoutes);
 app.get("/api/db-test", async (req, res) => {
   try {
     const result = await pool.query("SELECT NOW()");

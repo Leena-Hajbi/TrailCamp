@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
@@ -183,7 +182,9 @@ const handleSearch = () => {
           <Link to="/explore" className="landing-login">
             Explore
           </Link>
-          <a href="#equipment">Equipment</a>
+          <a href="/equipment">Equipment</a>
+           <Link to= "/home">friends</Link>
+          <Link to= "/home">profile</Link>
           <a href="#how-it-works">How It Works</a>
         </div>
 

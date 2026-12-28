@@ -1,13 +1,20 @@
-
 * {
   box-sizing: border-box;
 }
 
+/* Page layout */
+
+.explore-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f8f7f2;
+}
+
 .explore-layout {
+  flex: 1;
   display: grid;
   grid-template-columns: 350px minmax(0, 1fr);
-  min-height: calc(100vh - 80px);
-  background: #f8f7f2;
 }
 
 /* Sidebar */
@@ -62,7 +69,8 @@
 }
 
 .explore-search input,
-.explore-filter select {
+.explore-filter select,
+.explore-filter input[type="date"] {
   width: 100%;
   height: 46px;
   padding: 0 13px;
@@ -70,13 +78,20 @@
   border-radius: 9px;
   background: #f8f7f2;
   color: #252c27;
+  font-family: inherit;
   font-size: 13px;
   outline: none;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
+.explore-filter select,
+.explore-filter input[type="date"] {
+  cursor: pointer;
+}
+
 .explore-search input:focus,
-.explore-filter select:focus {
+.explore-filter select:focus,
+.explore-filter input[type="date"]:focus {
   border-color: #244d3a;
   box-shadow: 0 0 0 3px rgba(36, 77, 58, 0.1);
 }
@@ -200,24 +215,48 @@
     padding: 15px;
   }
 }
-.explore-filter input[type="date"] {
-  width: 100%;
-  height: 53px;
-  padding: 0 16px;
-  border: 1px solid #e5e5e5;
-  border-radius: 12px;
-  background-color: #f8f8f6;
-  color: #252C27;
-  font-family: inherit;
-  font-size: 15px;
-  box-sizing: border-box;
-  outline: none;
-  cursor: pointer;
-  transition: border-color 0.2s ease,
-              box-shadow 0.2s ease;
+/* Fit the whole page in the screen */
+.explore-page {
+  height: 100vh;
+  overflow: hidden;
 }
 
-.explore-filter input[type="date"]:focus {
-  border-color: #244D3A;
-  box-shadow: 0 0 0 3px rgba(36, 77, 58, 0.1);
+.explore-layout {
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.explore-sidebar {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.explore-sidebar > * {
+  flex-shrink: 0;
+}
+
+.explore-map-section {
+  min-height: 0;
+}
+
+.explore-map-section > :last-child {
+  flex: 1;
+  min-height: 0;
+}
+
+/* Mobile: normal scrolling */
+@media (max-width: 650px) {
+  .explore-page {
+    height: auto;
+    overflow: visible;
+  }
+
+  .explore-layout {
+    grid-template-rows: auto;
+  }
+
+  .explore-map-section > :last-child {
+    flex: none;
+    height: 70vh;
+  }
 }

@@ -1,0 +1,279 @@
+
+.equipment-details-page {
+  min-height: 100vh;
+  padding: 50px 25px;
+  background: #F8F7F2;
+}
+
+.equipment-details-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.equipment-back-button {
+  margin-bottom: 25px;
+  padding: 10px 16px;
+  border: 1px solid #244D3A;
+  border-radius: 7px;
+  background: transparent;
+  color: #244D3A;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.equipment-back-button:hover {
+  background: #EAF0E9;
+}
+
+.equipment-details-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  border: 1px solid #E8E9E2;
+  border-radius: 14px;
+  background: white;
+  box-shadow: 0 8px 25px rgba(37, 44, 39, 0.06);
+}
+
+.equipment-details-image {
+  min-height: 500px;
+  background: #EDF0E9;
+}
+
+.equipment-details-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.equipment-details-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 500px;
+  color: #789078;
+}
+
+.equipment-details-content {
+  padding: 40px;
+}
+
+.equipment-details-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.equipment-details-meta > span:first-child {
+  color: #789078;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.equipment-details-status {
+  padding: 6px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.equipment-details-status.available {
+  background: #EAF5EC;
+  color: #28723D;
+}
+
+.equipment-details-status.sold {
+  background: #FDECEC;
+  color: #B42318;
+}
+
+.equipment-details-content h1 {
+  margin: 0 0 18px;
+  color: #244D3A;
+  font-size: 32px;
+}
+
+.equipment-details-price {
+  display: block;
+  margin-bottom: 28px;
+  color: #37664C;
+  font-size: 25px;
+}
+
+.equipment-details-info {
+  padding: 18px 0;
+  border-top: 1px solid #E8E9E2;
+  border-bottom: 1px solid #E8E9E2;
+}
+
+.equipment-details-info p {
+  margin: 10px 0;
+  color: #777F78;
+  font-size: 14px;
+}
+
+.equipment-details-info strong {
+  color: #244D3A;
+}
+
+.equipment-details-description {
+  margin-top: 25px;
+}
+
+.equipment-details-description h2 {
+  color: #244D3A;
+  font-size: 19px;
+}
+
+.equipment-details-description p {
+  color: #777F78;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.equipment-buy-button {
+  width: 100%;
+  min-height: 50px;
+  margin-top: 30px;
+  border: none;
+  border-radius: 8px;
+  background: #244D3A;
+  color: white;
+  font-size: 15px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.equipment-buy-button:hover:not(:disabled) {
+  background: #37664C;
+}
+
+.equipment-buy-button:disabled {
+  background: #9CA69D;
+  cursor: not-allowed;
+}
+
+.equipment-details-error {
+  margin-top: 15px;
+  padding: 12px;
+  border-radius: 7px;
+  background: #FDECEC;
+  color: #B42318;
+  font-size: 14px;
+}
+
+@media (max-width: 750px) {
+  .equipment-details-card {
+    grid-template-columns: 1fr;
+  }
+
+  .equipment-details-image {
+    min-height: 300px;
+  }
+
+  .equipment-details-content {
+    padding: 25px;
+  }
+
+  .equipment-details-content h1 {
+    font-size: 26px;
+  }
+}
+
+.equipment-purchase-success {
+  margin: 18px 0;
+  padding: 14px 16px;
+  background: #e8f3e9;
+  color: #245c35;
+  border: 1px solid #b8d9bd;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.equipment-purchase-confirmation {
+  margin: 20px 0;
+  padding: 20px;
+  background: #f8f7f2;
+  border: 1px solid #d9dfd5;
+  border-radius: 12px;
+}
+
+.equipment-purchase-confirmation h3 {
+  margin: 0 0 10px;
+  color: #244d3a;
+}
+
+.equipment-purchase-confirmation p {
+  line-height: 1.6;
+}
+
+.equipment-confirmation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.equipment-confirmation-actions button {
+  padding: 11px 18px;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.equipment-confirmation-actions button:first-child {
+  background: #e5e5e5;
+  color: #333;
+}
+
+.equipment-confirmation-actions button:last-child {
+  background: #244d3a;
+  color: white;
+}
+
+.equipment-confirmation-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Multiple Equipment Images */
+
+.equipment-image-thumbnails {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 15px;
+}
+
+.equipment-thumbnail {
+  width: 75px;
+  height: 75px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  background: transparent;
+}
+
+.equipment-thumbnail.active {
+  border-color: #244d3a;
+}
+
+.equipment-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.equipment-details-image > img {
+  width: 100%;
+  height: 350px;
+  object-fit: contain;
+  border-radius: 12px;
+}

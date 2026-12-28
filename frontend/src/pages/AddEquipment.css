@@ -1,0 +1,253 @@
+
+.add-equipment-page {
+  min-height: 100vh;
+  padding: 60px 20px;
+  background: #F8F7F2;
+}
+
+.add-equipment-container {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.add-equipment-heading {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.add-equipment-heading span {
+  color: #789078;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.add-equipment-heading h1 {
+  margin: 12px 0;
+  color: #244D3A;
+  font-size: 36px;
+}
+
+.add-equipment-heading p {
+  color: #777F78;
+  font-size: 15px;
+}
+
+.add-equipment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 35px;
+  border: 1px solid #E8E9E2;
+  border-radius: 14px;
+  background: #FFFFFF;
+  box-shadow: 0 8px 25px rgba(37, 44, 39, 0.06);
+}
+
+.add-equipment-form label {
+  margin-top: 8px;
+  color: #244D3A;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.add-equipment-form input,
+.add-equipment-form select,
+.add-equipment-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 14px;
+  border: 1px solid #DCE2D9;
+  border-radius: 8px;
+  outline: none;
+  background: #FFFFFF;
+  color: #252C27;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.add-equipment-form input:focus,
+.add-equipment-form select:focus,
+.add-equipment-form textarea:focus {
+  border-color: #52775D;
+  box-shadow: 0 0 0 3px rgba(82, 119, 93, 0.12);
+}
+
+.add-equipment-form textarea {
+  resize: vertical;
+}
+
+.add-equipment-form button {
+  min-height: 48px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 8px;
+  background: #244D3A;
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.add-equipment-form button:hover {
+  background: #37664C;
+}
+
+.add-equipment-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.add-equipment-form .add-equipment-cancel {
+  margin-top: 0;
+  border: 1px solid #DCE2D9;
+  background: #FFFFFF;
+  color: #244D3A;
+}
+
+.add-equipment-form .add-equipment-cancel:hover {
+  background: #F0F3ED;
+}
+
+.add-equipment-error,
+.add-equipment-success {
+  padding: 12px;
+  border-radius: 7px;
+  font-size: 14px;
+}
+
+.add-equipment-error {
+  background: #FDECEC;
+  color: #B42318;
+}
+
+.add-equipment-success {
+  background: #EAF5EC;
+  color: #28723D;
+}
+
+@media (max-width: 600px) {
+  .add-equipment-page {
+    padding: 35px 15px;
+  }
+
+  .add-equipment-heading h1 {
+    font-size: 28px;
+  }
+
+  .add-equipment-form {
+    padding: 22px;
+  }
+}
+
+/* Equipment Image Upload */
+
+.equipment-image-upload {
+  position: relative;
+  margin-top: 10px;
+}
+
+.equipment-image-upload input[type="file"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.image-upload-label {
+  min-height: 145px;
+  border: 2px dashed #a8bfa3;
+  border-radius: 12px;
+  background: #f8f7f2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: 0.25s ease;
+  text-align: center;
+}
+
+.image-upload-label:hover {
+  border-color: #244d3a;
+  background: #eef2eb;
+}
+
+.image-upload-label span {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #244d3a;
+  color: white;
+  font-size: 27px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.image-upload-label strong {
+  color: #244d3a;
+  font-size: 15px;
+}
+
+.image-upload-label small {
+  color: #777;
+  font-size: 12px;
+}
+
+.equipment-image-previews {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.equipment-image-preview {
+  position: relative;
+  height: 110px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #ddd;
+}
+
+.equipment-image-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.equipment-image-preview button {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 25px;
+  height: 25px;
+  border: none;
+  border-radius: 50%;
+  background: #b83232;
+  color: white;
+  font-size: 19px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.equipment-image-preview button:hover {
+  background: #8f2020;
+}
+
+.equipment-image-count {
+  color: #666;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.equipment-image-upload input:disabled + .image-upload-label {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

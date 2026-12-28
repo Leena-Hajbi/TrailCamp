@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { completeOnboarding } from "../services/onboardingService";
 
@@ -62,6 +62,9 @@ const Onboarding = () => {
   const navigate = useNavigate();
   const { token, updateUser } = useAuth();
 
+const location = useLocation();
+
+
   const [step, setStep] = useState(1);
   const [activities, setActivities] = useState([]);
   const [city, setCity] = useState("");
@@ -111,9 +114,11 @@ console.log("Selected activities:", activities);
         },
         token
       );
+updateUser(data.user);
 
-      updateUser(data.user);
-      navigate("/home", { replace: true });
+const returnTo = location.state?.from;
+
+navigate(returnTo || "/home", { replace: true });
 
     } catch (err) {
       setError(err.message || "Unable to save your information.");

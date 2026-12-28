@@ -1,0 +1,202 @@
+
+.edit-equipment-page {
+  min-height: 100vh;
+  padding: 60px 20px;
+  background: #F8F7F2;
+}
+
+.edit-equipment-container {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.edit-equipment-heading {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.edit-equipment-heading span {
+  color: #789078;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.edit-equipment-heading h1 {
+  margin: 12px 0;
+  color: #244D3A;
+  font-size: 36px;
+}
+
+.edit-equipment-heading p {
+  color: #777F78;
+  font-size: 15px;
+}
+
+.edit-equipment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 35px;
+  border: 1px solid #E8E9E2;
+  border-radius: 14px;
+  background: #FFFFFF;
+  box-shadow: 0 8px 25px rgba(37, 44, 39, 0.06);
+}
+
+.edit-equipment-form label {
+  margin-top: 8px;
+  color: #244D3A;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.edit-equipment-form input,
+.edit-equipment-form select,
+.edit-equipment-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 14px;
+  border: 1px solid #DCE2D9;
+  border-radius: 8px;
+  outline: none;
+  background: #FFFFFF;
+  color: #252C27;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.edit-equipment-form input:focus,
+.edit-equipment-form select:focus,
+.edit-equipment-form textarea:focus {
+  border-color: #52775D;
+  box-shadow: 0 0 0 3px rgba(82, 119, 93, 0.12);
+}
+
+.edit-equipment-form textarea {
+  resize: vertical;
+}
+
+.edit-equipment-form button {
+  min-height: 48px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 8px;
+  background: #244D3A;
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.edit-equipment-form button:hover {
+  background: #37664C;
+}
+
+.edit-equipment-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.edit-equipment-form .edit-equipment-cancel {
+  margin-top: 0;
+  border: 1px solid #DCE2D9;
+  background: #FFFFFF;
+  color: #244D3A;
+}
+
+.edit-equipment-form .edit-equipment-cancel:hover {
+  background: #F0F3ED;
+}
+
+.edit-equipment-error,
+.edit-equipment-success {
+  padding: 12px;
+  border-radius: 7px;
+  font-size: 14px;
+}
+
+.edit-equipment-error {
+  background: #FDECEC;
+  color: #B42318;
+}
+
+.edit-equipment-success {
+  background: #EAF5EC;
+  color: #28723D;
+}
+
+@media (max-width: 600px) {
+  .edit-equipment-page {
+    padding: 35px 15px;
+  }
+
+  .edit-equipment-heading h1 {
+    font-size: 28px;
+  }
+
+  .edit-equipment-form {
+    padding: 22px;
+  }
+}
+
+.edit-image-section {
+  margin-bottom: 20px;
+}
+
+.edit-image-subtitle {
+  color: #244d3a;
+  font-weight: 600;
+  font-size: 14px;
+  margin: 15px 0 10px;
+}
+
+.edit-image-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 12px;
+  margin: 12px 0 20px;
+}
+
+.edit-image-card {
+  position: relative;
+  height: 115px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #ddd;
+}
+
+.edit-image-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.edit-image-card button {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 50%;
+  background: #b83232;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.edit-image-card button:hover {
+  background: #8f2020;
+}
+
+.edit-image-count {
+  color: #666;
+  font-size: 13px;
+  margin-top: 10px;
+}
